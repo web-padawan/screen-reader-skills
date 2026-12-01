@@ -34,3 +34,5 @@ This skill runs one reader with one browser. Follow [workflow.md](../../referenc
 - **Focus selector**: `--focus-selector` focuses the target through `do JavaScript`, then presses Shift+Tab before VoiceOver starts. It needs macOS setup step 7 of the README. Without it, the run stops with "Safari blocks JavaScript from Apple Events".
 - **Page changes**: the script opens the page in a new window, so a `do JavaScript` change before the run does not reach it. To try a DOM change, write a temporary page and delete it after.
 - **Playwright WebKit**: its accessibility tree differs from Safari. Do not use it for a VoiceOver question.
+- **Landmarks on Tab**: Safari names no `navigation` landmark when Tab enters it, with or without a name. It reads the role word "main" when focus enters a `main` landmark. A `group` role and a heading also read nothing on Tab. A list name reads after the role word, such as "link Starred list Favorites 2 items".
+- **Last match**: a find command on the last match reads "Last heading" or "Last list" before the item, on every press. The log then repeats the phrase, but VoiceOver spoke it again.
